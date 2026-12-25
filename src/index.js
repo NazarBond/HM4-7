@@ -1,51 +1,66 @@
-import Handlebars from 'handlebars';
-import productsRawTemplate from './templates/products.hbs?raw';
-import { products as initialProducts } from '../data.js';
+import Handlebars from "handlebars";
+import "./styles.css";
+import rawTemplate from "./templates/products.hbs?raw";
+import { initialProducts } from "../data.js";
 
-const productsTemplate = Handlebars.compile(productsRawTemplate);
+const form = document.querySelector("#product-form");
+const list = document.querySelector("#products-list");
 
-const rootEl = document.getElementById('products-root');
-const formEl = document.getElementById('add-product-form');
+const renderTemplate = Handlebars.compile(rawTemplate);
 
-// Стан лише в пам'яті — без localStorage
-let state = initialProducts.map((item) => ({ ...item }));
+let products = Array.isArray(initialProducts)
+  ? initialProducts.map((item, idx) => ({
+      id: item.id ?? `${Date.now()}-${idx}`,
+      name: String(item.name ?? ""),
+      price: Number(item.price ?? 0),
+      description: String(item.description ?? ""),
+    }))
+  : [];
 
 function render() {
-  rootEl.innerHTML = productsTemplate({ products: state });
+  list.innerHTML = renderTemplate({ products });
 }
 
-function handleAddProduct(event) {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const formData = new FormData(formEl);
-  const name = String(formData.get('name') || '').trim();
-  const price = Number(formData.get('price'));
-  const description = String(formData.get('description') || '').trim();
+  const formData = new FormData(form);
+  const name = String(formData.get("name") ?? "").trim();
+  const price = Number(formData.get("price"));
+  const description = String(formData.get("description") ?? "").trim();
 
-  if (!name || Number.isNaN(price) || !description) {
+  if (!name || Number.isNaN(price) || price < 0 || !description) {
     return;
   }
 
-  const nextId =
-    state.length > 0 ? Math.max(...state.map((item) => item.id)) + 1 : 1;
+  products = [
+    ...products,
+    {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name,
+      price,
+      description,
+    },
+  ];
 
-  state = [...state, { id: nextId, name, price, description }];
-  formEl.reset();
+  form.reset();
   render();
-}
+});
 
-function handleDeleteProduct(event) {
+list.addEventListener("click", (event) => {
   const deleteBtn = event.target.closest('[data-action="delete"]');
   if (!deleteBtn) {
     return;
   }
 
-  const id = Number(deleteBtn.dataset.id);
-  state = state.filter((item) => item.id !== id);
-  render();
-}
+  const card = deleteBtn.closest("[data-id]");
+  const productId = card?.dataset.id;
+  if (!productId) {
+    return;
+  }
 
-formEl.addEventListener('submit', handleAddProduct);
-rootEl.addEventListener('click', handleDeleteProduct);
+  products = products.filter((item) => String(item.id) !== String(productId));
+  render();
+});
 
 render();

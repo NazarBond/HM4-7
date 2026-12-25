@@ -3,29 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HM4-7 — Handlebars</title>
-    <link rel="stylesheet" href="./src/styles.css" />
+    <title>HM4-7 — Каталог товарів</title>
   </head>
   <body>
-    <main class="container">
-      <h1>Каталог продуктів</h1>
+    <div id="app" class="container">
+      <h1>Каталог товарів</h1>
 
-      <form id="add-product-form" class="product-form">
-        <input type="text" name="name" placeholder="Назва продукту" required />
-        <input
-          type="number"
-          name="price"
-          placeholder="Ціна"
-          min="0"
-          step="0.01"
-          required
-        />
+      <form id="product-form" class="product-form">
+        <input type="text" name="name" placeholder="Назва" required />
+        <input type="number" name="price" placeholder="Ціна" min="0" step="0.01" required />
         <input type="text" name="description" placeholder="Опис" required />
         <button type="submit">Додати</button>
       </form>
 
-      <div id="products-root"></div>
-    </main>
+      <ul id="products-list" class="products-list"></ul>
+    </div>
 
     <script type="module" src="./src/index.js"></script>
   </body>
