@@ -1,0 +1,23 @@
+{{#if products.length}}
+  <ul class="products-list">
+    {{#each products}}
+      <li class="product-card" data-id="{{this.id}}">
+        <div class="product-card__header">
+          <h2>{{this.name}}</h2>
+          <span class="product-card__price">${{this.price}}</span>
+        </div>
+        <p class="product-card__description">{{this.description}}</p>
+        <button
+          type="button"
+          class="delete-btn"
+          data-action="delete"
+          data-id="{{this.id}}"
+        >
+          Видалити
+        </button>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p class="empty-state">Список продуктів порожній.</p>
+{{/if}}
