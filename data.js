@@ -1,20 +1,14 @@
-export const products = [
+export const initialProducts = [
   {
-    id: 1,
-    name: 'Laptop',
-    price: 1500,
-    description: 'A high-performance laptop for all your needs.',
+    id: '1',
+    name: 'Механічна клавіатура',
+    price: 2499,
+    description: 'Компактна клавіатура для роботи та коду.',
   },
   {
-    id: 2,
-    name: 'Smartphone',
-    price: 700,
-    description: 'A modern smartphone with an excellent camera.',
-  },
-  {
-    id: 3,
-    name: 'Headphones',
-    price: 200,
-    description: 'Noise-cancelling headphones for better focus.',
+    id: '2',
+    name: 'Бездротова миша',
+    price: 1199,
+    description: 'Легка миша з тихим кліком.',
   },
 ];

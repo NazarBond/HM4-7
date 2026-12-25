@@ -1,41 +1,21 @@
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #f5f6f8;
-  color: #1f2937;
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .container {
   max-width: 720px;
-  margin: 40px auto;
+  margin: 32px auto;
   padding: 0 16px;
 }
 
 .product-form {
   display: grid;
-  grid-template-columns: 1.2fr 0.7fr 1.6fr auto;
+  grid-template-columns: 1fr 120px 1.5fr auto;
   gap: 8px;
   margin-bottom: 24px;
-}
-
-.product-form input,
-.product-form button,
-.delete-btn {
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  font-size: 14px;
-}
-
-.product-form button {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
-  cursor: pointer;
 }
 
 .products-list {
@@ -77,6 +57,8 @@ body {
 .delete-btn {
   background: #fee2e2;
   color: #991b1b;
-  border-color: #fecaca;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 6px 12px;
   cursor: pointer;
 }
